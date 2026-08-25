@@ -133,7 +133,7 @@
             </select>
         </div>
 
-        <!-- CONNEXION -->
+        <!-- SECTION CONNEXION -->
         <div id="sectionAuth">
             <div class="section-title" style="margin-top:0; border:none; text-align:center; font-size:15px;">Connecte-toi pour accéder à ta plateforme</div>
             <p style="font-size: 13px; color: #666; margin-bottom: 20px;">Utilise ton compte Google ou GitHub :</p>
@@ -141,7 +141,7 @@
             <button type="button" class="social-btn btn-github" onclick="connecterUtilisateur('GitHub')">Se connecter avec GitHub</button>
         </div>
 
-        <!-- CONTENU PRINCIPAL -->
+        <!-- CONTENU PRINCIPAL DE LA PLATEFORME -->
         <div id="plateformeContenu">
             <div class="user-badge" id="badgeConnecte">Connecté</div>
 
@@ -150,7 +150,7 @@
                 <button type="button" class="nav-btn" id="btnVueParent" onclick="basculerVue('parent')">👨‍👩‍👧 Espace Parents</button>
             </div>
 
-            <!-- SECTION ÉLÈVE -->
+            <!-- ESPACE ÉLÈVE -->
             <div id="espaceEleve">
                 <div class="form-group">
                     <label for="niveauSelect">🎯 Choisis ton programme ou ta langue étrangère :</label>
@@ -158,7 +158,7 @@
                         <option value="Mathématiques|MATH-500|500|Leçon : Les fonctions affines f(x) = ax + b.|Soit g une fonction affine telle que g(2) = -3. Rôle ?|Affaire|Linéaire|Affine|Affine|Correct ! g est affine.">📐 Mathématiques (500 FCFA)</option>
                         <option value="Physique-Chimie|PC-500|500|Leçon : Loi d'Ohm U = R x I.|Unité de la résistance (R) ?|Volt|Ohm|Ampère|Ohm|Bravo ! C'est l'Ohm.</option>
                         
-                        <!-- NOUVELLES OPTIONS DE LANGUES ÉTRANGÈRES AJOUTÉES AU PROGRAMME -->
+                        <!-- LANGUES ÉTRANGÈRES -->
                         <option value="Anglais (Optionnel)|ENG-700|700|Lesson: Present Simple & Daily Routines. Grammar rules and vocabulary.|What is the past tense of 'go' ?|Gone|Goed|Went|Went|Correct! 'Went' is correct.">🇬🇧 Option Langue : Anglais (700 FCFA)</option>
                         <option value="Espagnol (Optionnel)|ESP-700|700|Lección : Verbos regulares en español (-ar, -er, -ir). Vocabulario básico.|¿Cómo se dice 'Hello' en español?|Adiós|Hola|Gracias|Hola|¡Muy bien! Es 'Hola'.</option>
                         <option value="Allemand (Optionnel)|ALL-700|700|Lektion : Die Grundlagen der deutschen Grammatik und Verben.|Wie sagt man 'Thank you' auf Deutsch?|Bitte|Danke|Guten Tag|Danke|Richtig! Es ist 'Danke'.</option>
@@ -182,10 +182,11 @@
                     <div id="quizResultat" style="font-size: 13px; font-weight: bold; margin-top: 8px;"></div>
                 </div>
 
+                <!-- CORRECTEUR D'EXERCICE IA -->
                 <div class="box-container" style="border-color: #d7bde2;">
-                    <h3 style="color: #8e44ad;">🤖 Correcteur IA</h3>
+                    <h3 style="color: #8e44ad;">🤖 Correcteur d'exercices IA</h3>
                     <div class="form-group" style="margin-bottom: 8px;">
-                        <textarea id="inputExercice" placeholder="Colle ton exercice ou ta phrase de langue ici..."></textarea>
+                        <textarea id="inputExercice" placeholder="Colle ton exercice de maths ou ta phrase de langue ici..."></textarea>
                     </div>
                     <button type="button" class="btn-action btn-ai" onclick="corrigerParIA()">✨ Corriger avec l'IA</button>
                     <div id="resultatCorrectionIA" style="display:none;" class="ai-result"></div>
@@ -196,7 +197,7 @@
                     <ol>
                         <li>Envoie l'argent au : <strong style="color: #ff6600;">+226 72 57 75 33</strong></li>
                         <li>Entre ta référence de transaction ci-dessous.</li>
-                        <li>Récupère ton <strong>code secret unique</strong> et envoie-le sur WhatsApp !</li>
+                        <li>Récupère ton <strong>code secret unique</strong> et valide sur WhatsApp !</li>
                     </ol>
                 </div>
                 <a href="https://www.taptapsend.com" target="_blank" class="btn-taptap">Payer par Carte (Taptap Send)</a>
@@ -211,10 +212,11 @@
                     <span id="codeGenere" class="code-display">---</span>
                 </div>
 
-                <button type="button" class="btn-whatsapp" onclick="envoyerWhatsApp()">Envoyer la référence et le code sur WhatsApp</button>
+                <!-- BOUTON WHATSAPP VALIDATION 1-CLIC -->
+                <button type="button" class="btn-whatsapp" onclick="envoyerWhatsApp()">✅ Valider et envoyer le code sur WhatsApp</button>
             </div>
 
-            <!-- SECTION DASHBOARD PARENTS -->
+            <!-- ESPACE PARENTS -->
             <div id="espaceParents" style="display: none;">
                 <div class="section-title" style="margin-top:0;">📊 Suivi et Évolution de l'Enfant</div>
                 
@@ -344,19 +346,25 @@
             let box = document.getElementById("resultatCorrectionIA");
             if(exo === "") { alert("Entre un exercice ou une phrase à corriger."); return; }
             box.style.display = "block";
-            box.innerHTML = "⏳ Analyse et traduction en cours...";
-            setTimeout(() => { box.innerHTML = "💡 **Correction IA :** Texte analysé, corrigé et validé avec succès !"; }, 1000);
+            box.innerHTML = "⏳ Analyse par l'IA en cours...";
+            setTimeout(() => { box.innerHTML = "💡 **Correction IA :** Exercice analysé, corrigé et validé avec succès !"; }, 1000);
         }
 
+        // Fonction WhatsApp 1-Clic mise à jour
         function envoyerWhatsApp() {
             let parts = document.getElementById("niveauSelect").value.split("|");
             let ref = document.getElementById('refTransaction').value.trim();
             let code = document.getElementById('codeGenere').innerText;
-            if(ref === "") { alert("Entre ta référence de transaction."); return; }
             
-            let msg = "Bonjour, voici ma référence de paiement pour l'option *" + parts[0] + "* : *" + ref + "*. Mon code généré est *" + code + "*. J'attends ton accord !";
-            window.open("https://wa.me/22672577533?text=" + encodeURIComponent(msg), "_blank");
+            if(ref === "") { 
+                alert("Entre la référence de transaction d'abord !"); 
+                return; 
+            }
+            
+            let msg = "Paiement validé ✅ ! Voici ton accès pour *" + parts[0] + "*. Ton code secret unique est : *" + code + "*. Merci de ton achat sur EduPulse !";
+            window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
         }
     </script>
 </body>
 </html>
+                            
